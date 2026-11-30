@@ -1,10 +1,10 @@
 /* Joscelyn */
-@font-face {
+/*@font-face {
 	font-family: "Joscelyn.woff2";
 	font-style: normal;
 	font-weight: 400;
 	src: url("../fonts/Joscelyn.woff2") format("woff2");
-}
+}*/
 
 /* Junicode */
 
@@ -63,6 +63,6 @@
 	}
 }
 
-.secretary-hand {
+/*.secretary-hand {
 	font-family: "Joscelyn", var(--serif);
-}
+}*/
