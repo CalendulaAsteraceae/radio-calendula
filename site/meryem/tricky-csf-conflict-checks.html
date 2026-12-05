@@ -59,7 +59,13 @@
                 <li>The number: anything other than 2 primary charges would be an SC for number, and anything other than 2 roundels would be a DC for type. Code the number as <code>ROUNDEL:2:primary|ROUNDEL-DEMI:2:primary</code>.</li>
                 <li>The edge style: I rarely bother coding this for roundels because they’re nearly all plain-line, but it’s not incorrect to code as <code>pl</code> or <code>plain line</code>.</li>
                 <li>The arrangement: similarly, I only bother coding for arrangement if there are too many results, but the arrangement can be coded as <code>INPALE</code>.</li>
-                <li>Whether there are other charges on the field: this can be coded as <code>gpa</code>, and in particular <code>g2pa</code>, because the presence of secondary or overall charges is a DC, and if the primary group didn’t have 2 charges, that would be an SC.</li>
+                <li>
+                    Whether there are other charges on the field: this can be coded as <code>gpa</code>, and in particular <code>g2pa</code>, because the presence of secondary or overall charges is a DC, and if the primary group didn’t have 2 charges, that would be an SC.
+                    <ul>
+                        <li>If there were secondary or overall charges, you could <em>either</em> code the primary charge as <code>g2pna</code> <em>or</em> code the secondary/overall charges, but both would be double-dipping. It’s usually more effective to code the secondary/overall charges.</li>
+                        <li>If you’ve coded the secondary/overall charges and you want to also code for the number of charges in the primary charge group, you can add a line which checks for either <code>g2pa</code> or <code>g2pna</code>.</li>
+                    </ul>
+                </li>
                 <li>The tincture: if we changed the tincture of either roundel, that would be a DC for tincture, and if we divided a roundel to make it multicolor, that would be a DC for tincture—so we can just code it as <code>multicolor light</code>, right? Well, no, because <i>Azure, in pale a crescent argent and a bezant</i> only has a DC for type, but the primary charges would be coded as <code>CRESCENT:1:argent:g2pa:upright</code> and <code>ROUNDEL:1:or:g2pa:pl:unc</code>. If we code for 2 roundels and multicolor roundels, this gives us 2 points off when we only should get one. We can solve this problem by checking the tincture as Or, argent, or multicolor, because if it’s not any of those there’s definitely a DC for tincture: 2 roundels with a different tincture, or one roundel and one other charge, with a roundel of a tincture that is neither argent nor Or. (You could safely code the multicolor tincture as multicolor light, because multicolor neutral/dark would require changing the tincture of a roundel or dividing a roundel, but that’s usually too much overhead for me.)</li>
             </ul>
             <p>Taking all of this into consideration, this is how I’d code the <a href="https://oanda.sca.org//oanda_complex.cgi?w1=1&m1=armory+description&p1=AZ&w2=1&m2=armory+description&p2=ROUNDEL%3A2%3Aprimary%7CROUNDEL-DEMI%3A2%3Aprimary&w3=1&m3=armory+description&p3=ROUNDEL%3Amulticolor%3Aprimary%7CROUNDEL-DEMI%3Amulticolor%3Aprimary%7CROUNDEL%3Aargent%3Aprimary%7CROUNDEL-DEMI%3Aargent%3Aprimary%7CROUNDEL%3Aor%3Aprimary%7CROUNDEL-DEMI%3Aor%3Aprimary&w4=1&m4=armory+description&p4=ROUNDEL%3Ag2pa%7CROUNDEL-DEMI%3Ag2pa&w5=1&m5=armory+description&p5=INPALE%3Aprimary&w6=1&m6=armory+description&p6=&w7=1&m7=armory+description&p7=&w8=1&m8=armory+description&p8=&w9=1&m9=armory+description&p9=&w10=%2B0&m10=armory+description&p10=FIELD%3Asolid%7CNO&l=500&s=score+and+blazon&d=modern&g=disabled&a=enabled&raw=disabled&rs=all+items" target="_blank" rel="noreferrer noopener" title="Complex Search Form">complex search</a>:</p>
@@ -76,7 +82,7 @@
             <ul>
                 <li><code>AZ</code></li>
                 <li><code>FIELD:azure:solid</code></li>
-                <li><code>ROUNDEL:3:argent:gpa:pl:unc</code></li>
+                <li><code>ROUNDEL:3:argent:g3pa:pl:unc</code></li>
                 <li><code>INPALE:3:g3pa:argent</code></li>
             </ul>
             <p>The considerations for the field, primary type, arrangement, and lack of secondary charges are unchanged. However, the considerations for number and tincture are more complicated.</p>
