@@ -67,12 +67,19 @@
 	font-family: "Joscelyn", var(--serif);
 }*/
 
+.image-asset-table th,
+.image-asset-table td {
+	border-bottom: 1px solid var(--emphasis-color-1);
+}
 .image-asset-table th {
 	vertical-align: middle;
 }
 .image-asset-table td {
 	text-align: center;
 	vertical-align: middle;
+}
+.image-asset-table th[rowspan="2"] ~ td {
+	border-bottom: none;
 }
 .image-asset-table td img {
 	height: 8em;
