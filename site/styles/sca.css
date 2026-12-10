@@ -75,5 +75,6 @@
 	vertical-align: middle;
 }
 .image-asset-table td img {
-	height: 4em;
+	height: 8em;
+	border: 1px solid var(--text-color);
 }
