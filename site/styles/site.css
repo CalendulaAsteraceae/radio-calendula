@@ -358,6 +358,9 @@ figure img{
 .small-figure img{
 	max-height: 8em;
 }
+.medium-figure img{
+	max-height: 16em;
+}
 iframe.google-sheets-chart{
 	margin: 2rem auto;
 	display: table;
