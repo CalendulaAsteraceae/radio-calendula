@@ -66,3 +66,14 @@
 /*.secretary-hand {
 	font-family: "Joscelyn", var(--serif);
 }*/
+
+.image-asset-table th {
+	vertical-align: middle;
+}
+.image-asset-table td {
+	text-align: center;
+	vertical-align: middle;
+}
+.image-asset-table td img {
+	height: 4em;
+}
