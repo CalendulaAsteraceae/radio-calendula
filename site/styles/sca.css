@@ -85,3 +85,10 @@
 	height: 6em;
 	border: 1px solid var(--text-color);
 }
+
+.color-swatch-inline {
+	display: inline-block;
+	border: 1px solid var(--text-color);
+	width: 1em;
+	height: 1em;
+}
